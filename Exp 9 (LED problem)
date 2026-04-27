@@ -1,0 +1,30 @@
+clc;
+clear;
+
+t_tx = 15;        
+t_gvd = 21;       
+t_modal = 3.9;
+t_rx = 14;        
+B = 20e6;  
+
+t_sys = sqrt(t_tx^2 + t_gvd^2 + t_modal^2 + t_rx^2);
+
+t_sys_sec = t_sys * 1e-9;
+
+t_allow = 0.7 / B;        
+t_allow_ns = t_allow * 1e9; 
+
+B_NRZ = 0.7 / t_sys_sec;
+B_RZ  = 0.35 / t_sys_sec;
+
+disp("=== Link Rise Time Analysis ===");
+disp("System Rise Time (ns) : " + string(t_sys));
+disp("Allowable Time (ns)   : " + string(t_allow_ns));
+disp("NRZ Bit Rate (Mbps)   : " + string(B_NRZ / 1e6));
+disp("RZ Bit Rate (Mbps)    : " + string(B_RZ / 1e6));
+
+if t_allow_ns >= t_sys then
+    disp(">>> Choice of components is ADEQUATE <<<");
+else
+    disp(">>> Choice of components is NOT adequate <<<");
+end
