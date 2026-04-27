@@ -1,0 +1,29 @@
+clc;
+clear;
+
+Ps = 0;                 
+Pr = -22;              
+attenuation_constant = 0.4;   
+connector_loss = 1;     
+num_connectors = 2;
+safety_margin = 8;      
+
+Pt = Ps - Pr;
+
+remaining_loss = Pt - (num_connectors * connector_loss) - safety_margin;
+
+fiber_length = remaining_loss / attenuation_constant;
+
+fiber_loss = fiber_length * attenuation_constant;
+total_loss = fiber_loss + (num_connectors * connector_loss) + safety_margin;
+
+disp("=== Maximum Link Length Calculation ===");
+disp("Available Power Budget (dB) : " + string(Pt));
+disp("Maximum Fiber Length (km)   : " + string(fiber_length));
+disp("Total Loss (dB)             : " + string(total_loss));
+
+if Pt >= total_loss then
+    disp(">>> Transmission WILL happen <<<");
+else
+    disp(">>> Transmission will NOT happen <<<");
+end
