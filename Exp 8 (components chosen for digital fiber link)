@@ -1,0 +1,44 @@
+clc;
+clear;
+
+Ps_W = 0.0001;         
+fiber_length = 10;      
+attenuation_constant = 2.5;  
+splice_interval = 2;    
+splice_loss = 0.3;      
+connector_loss = 1.5;   
+num_connectors = 2;
+Pr = -46;               
+safety_margin = 6;      
+
+Ps = 10 * log10(Ps_W * 1000);
+
+fiber_loss = fiber_length * attenuation_constant;
+
+num_splices = (fiber_length / splice_interval) - 1;
+
+total_splice_loss = num_splices * splice_loss;
+
+total_connector_loss = num_connectors * connector_loss
+
+total_loss = fiber_loss + total_splice_loss + total_connector_loss + safety_margin;
+
+Pt = Ps - Pr;
+
+disp("=== Link Power Budget Analysis ===");
+disp("Source Power (dBm)         : " + string(Ps));
+disp("Fiber Loss (dB)            : " + string(fiber_loss));
+disp("Number of Splices          : " + string(num_splices));
+disp("Total Splice Loss (dB)     : " + string(total_splice_loss));
+disp("Connector Loss (dB)        : " + string(total_connector_loss));
+disp("Safety Margin (dB)         : " + string(safety_margin));
+disp("Total Loss (dB)            : " + string(total_loss));
+disp("Available Power (dB)       : " + string(Pt));
+
+if Pt > total_loss then
+    disp(">>> Transmission WILL happen (Safe) <<<");
+elseif Pt == total_loss then
+    disp(">>> Transmission MAY happen (Critical) <<<");
+else
+    disp(">>> Transmission will NOT happen <<<");
+end
